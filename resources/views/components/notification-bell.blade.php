@@ -6,21 +6,35 @@
     <div class="bell-panel">
         <div class="bell-head">
             <strong>Notifications</strong>
-            @if ($unreadCount > 0)
-                <form action="{{ route('notifications.read-all') }}" method="POST">@csrf<button class="text-link" type="submit">Mark all read</button></form>
-            @endif
+            <div class="bell-head-actions">
+                @if ($unreadCount > 0)
+                    <form action="{{ route('notifications.read-all') }}" method="POST">@csrf<button class="text-link" type="submit">Mark all read</button></form>
+                @endif
+                @if ($notifications->isNotEmpty())
+                    <form action="{{ route('notifications.clear') }}" method="POST" data-confirm="Clear all your notifications? This cannot be undone.">
+                        @csrf
+                        @method('DELETE')
+                        <button class="icon-button" type="submit" aria-label="Clear all notifications" title="Clear all notifications">@include('partials.trash-icon')</button>
+                    </form>
+                @endif
+            </div>
         </div>
         @if ($notifications->isEmpty())
             <div class="bell-empty">You're all caught up.</div>
         @else
             <ul class="bell-list">
                 @foreach ($notifications as $notification)
-                    <li>
+                    <li class="bell-item-row">
                         <a class="bell-item {{ $notification->read_at ? '' : 'unread' }}" href="{{ route('notifications.open', $notification->id) }}">
                             <span class="bell-item-title">{{ $notification->data['title'] ?? 'Notification' }}</span>
                             <span class="bell-item-text">{{ $notification->data['message'] ?? '' }}</span>
                             <span class="bell-item-time">{{ $notification->created_at->diffForHumans() }}</span>
                         </a>
+                        <form class="bell-item-delete" action="{{ route('notifications.destroy', $notification->id) }}" method="POST" data-confirm="Delete this notification?">
+                            @csrf
+                            @method('DELETE')
+                            <button class="icon-button icon-button-small" type="submit" aria-label="Delete notification">@include('partials.trash-icon')</button>
+                        </form>
                     </li>
                 @endforeach
             </ul>

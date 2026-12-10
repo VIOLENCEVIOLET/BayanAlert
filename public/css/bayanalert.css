@@ -71,9 +71,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .bell-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 15px; border-bottom: 1px solid #eef1f6; font-size: 11px; }
 .bell-head form { margin: 0; }
 .bell-head .text-link { border: 0; background: none; padding: 0; cursor: pointer; }
+.bell-head-actions { display: flex; align-items: center; gap: 10px; }
+.icon-button { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px; color: #8695ad; background: transparent; cursor: pointer; transition: color .12s, background .12s; }
+.icon-button:hover { color: #c83b44; background: #fdf0f1; }
+.icon-button-small { width: 26px; height: 26px; }
 .bell-list { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; }
 .bell-list li + li { border-top: 1px solid #f0f3f8; }
-.bell-item { display: grid; gap: 3px; padding: 11px 15px 11px 26px; position: relative; }
+.bell-item-row { position: relative; }
+.bell-item { display: grid; gap: 3px; padding: 11px 40px 11px 26px; position: relative; }
+.bell-item-delete { position: absolute; top: 8px; right: 8px; margin: 0; }
 .bell-item:hover { background: #f7f9fd; }
 .bell-item.unread::before { content: ""; position: absolute; left: 12px; top: 16px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-2); }
 .bell-item-title { font-size: 10px; font-weight: 800; color: #2b3c5c; }
@@ -329,10 +335,13 @@ tr.row-trashed td { background: #fdf9f9; color: #8c8189; }
 
 /* Notifications page */
 .notification-list { list-style: none; margin: 0; padding: 0; }
-.notification-row { border-top: 1px solid #eef1f6; }
+.notification-row { display: flex; align-items: center; gap: 8px; padding-right: 10px; border-top: 1px solid #eef1f6; }
 .notification-row:first-child { border-top: 0; }
 .notification-row.unread { background: #f6f9ff; box-shadow: inset 3px 0 0 var(--blue-2); }
-.notification-link { display: grid; gap: 4px; padding: 14px 14px; }
+.notification-link { display: grid; gap: 4px; flex: 1; padding: 14px 14px; }
+.notification-delete { flex: 0 0 auto; margin: 0; }
+.page-intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.page-intro-actions form { margin: 0; }
 .notification-link:hover { background: #f7f9fd; }
 .notification-title { color: #2b3c5c; font-size: 11px; font-weight: 800; }
 .notification-row.unread .notification-title::after { content: "new"; margin-left: 8px; padding: 1px 6px; border-radius: 99px; color: #fff; background: var(--blue-2); font-size: 8px; font-weight: 800; text-transform: uppercase; }

@@ -31,6 +31,25 @@ class NotificationController extends Controller
         return back()->with('success', 'All notifications marked as read.');
     }
 
+    public function destroy(Request $request, string $notification): RedirectResponse
+    {
+        $notification = $request->user()->notifications()->findOrFail($notification);
+        $notification->delete();
+
+        return back()->with('success', 'Notification deleted.');
+    }
+
+    public function clearAll(Request $request): RedirectResponse
+    {
+        $deleted = $request->user()->notifications()->delete();
+
+        if ($deleted === 0) {
+            return back()->withErrors(['notifications' => 'No notifications to clear.']);
+        }
+
+        return back()->with('success', $deleted.' notification(s) cleared.');
+    }
+
     public function unreadCount(Request $request): JsonResponse
     {
         return response()->json(['count' => $request->user()->unreadNotifications()->count()]);
